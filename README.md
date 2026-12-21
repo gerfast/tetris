@@ -22,14 +22,28 @@ docker-compose up -d
 - User: `postgres`
 - Password: `postgres`
 
-### 2. Установите зависимости бэкенда
+### 2. Создайте файл окружения бэкенда
+
+Файл `server/.env` не хранится в репозитории. Скопируйте шаблон:
+
+```bash
+cp server/.env.example server/.env
+```
+
+Windows (cmd):
+
+```
+copy server\.env.example server\.env
+```
+
+### 3. Установите зависимости бэкенда
 
 ```bash
 cd server
 npm install
 ```
 
-### 3. Запустите бэкенд
+### 4. Запустите бэкенд
 
 ```bash
 cd server
@@ -38,19 +52,21 @@ npm start
 
 Сервер запустится на `http://localhost:3001`
 
-### 4. Установите зависимости фронтенда
+### 5. Установите зависимости фронтенда
 
 ```bash
 npm install
 ```
 
-### 5. Запустите фронтенд
+### 6. Запустите фронтенд
 
 ```bash
 npm run dev
 ```
 
-Игра будет доступна на `http://localhost:5173`
+Игра будет доступна на `http://localhost:3000`
+
+> Windows: `start.bat` поднимает PostgreSQL, бэкенд и фронтенд одной командой (нужен созданный `server/.env`).
 
 ## 📋 API Endpoints
 
@@ -111,6 +127,8 @@ docker-compose down -v
 ## 🔧 Конфигурация
 
 ### Переменные окружения бэкенда (server/.env)
+
+Шаблон лежит в `server/.env.example` — скопируйте его в `server/.env` и при необходимости измените значения.
 
 ```env
 DB_HOST=localhost
